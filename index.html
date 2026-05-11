@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvoAgentX vs Hermes vs GSD 深度对比报告</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #1f2329;
+    --text-muted: #646a73;
+    --accent: #3370ff;
+    --accent-light: #e8f0fe;
+    --evo: #e53935;
+    --evo-bg: #fdecea;
+    --hermes: #00bfa5;
+    --hermes-bg: #e0f7fa;
+    --gsd: #ffa726;
+    --gsd-bg: #fff3e0;
+    --border: #e5e6eb;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  .header {
+    text-align: center;
+    padding: 32px 0;
+    background: linear-gradient(135deg, #3370ff, #7c5cff);
+    border-radius: var(--radius);
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+  .header .sub { font-size: 0.85rem; opacity: 0.9; }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 8px; }
+  .tag-evo { background: var(--evo-bg); color: var(--evo); }
+  .tag-hermes { background: var(--hermes-bg); color: #00695c; }
+  .tag-gsd { background: var(--gsd-bg); color: #e65100; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .card .meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+  .card p { font-size: 0.9rem; color: var(--text-muted); }
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 28px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  .case-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .case-title { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .winner { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin-top: 6px; }
+  .winner-evo { background: var(--evo-bg); color: var(--evo); }
+  .winner-hermes { background: var(--hermes-bg); color: #00695c; }
+  .winner-gsd { background: var(--gsd-bg); color: #e65100; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 12px 0; }
+  th { background: var(--accent-light); padding: 10px; text-align: left; font-weight: 600; }
+  td { padding: 10px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: #fafafa; }
+  .summary-box {
+    background: linear-gradient(135deg, #e8f0fe, #f3e8ff);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 24px;
+  }
+  .one-liner {
+    font-size: 0.95rem;
+    margin: 10px 0;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: 8px;
+    border-left: 4px solid;
+  }
+  .one-liner.evo { border-color: var(--evo); }
+  .one-liner.hermes { border-color: var(--hermes); }
+  .one-liner.gsd { border-color: var(--gsd); }
+  .insight { background: var(--surface); border-radius: 8px; padding: 14px; margin-top: 12px; }
+  .insight-title { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .footer { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 32px; }
+  @media (max-width: 480px) {
+    .wrap { padding: 12px; }
+    .header h1 { font-size: 1.2rem; }
+    th, td { padding: 6px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>EvoAgentX vs Hermes vs GSD</h1>
+    <div class="sub">多Agent框架深度对比报告 | 2026年5月11日</div>
+  </div>
+
+  <div class="section-title">一、三个项目定位速览</div>
+
+  <div class="card">
+    <span class="tag tag-evo">EvoAgentX</span>
+    <h3>多Agent工作流的"自动调参器"</h3>
+    <div class="meta">出品：中山大学等学术团队 | 论文：EMNLP'25 Demo | Stars：~1,000+ | 协议：MIT</div>
+    <p>从一句Prompt自动生成多Agent协作工作流，用进化算法自动优化Prompt、工具配置和工作流拓扑。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-hermes">Hermes</span>
+    <h3>越来越聪明的"私人管家"</h3>
+    <div class="meta">出品：Nous Research | Stars：~3,000+ | 协议：MIT</div>
+    <p>持久记忆 + 自动技能沉淀 + 跨平台消息集成，越用越懂你的个人AI助手。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-gsd">GSD 2</span>
+    <h3>永不失控的"AI编码流水线"</h3>
+    <div class="meta">出品：社区驱动（TACHES） | Stars：~48K+ | 协议：MIT</div>
+    <p>规格驱动开发，每个Task独立上下文窗口，Git隔离，工程化程度最高的AI编码系统。</p>
+  </div>
+
+  <div class="section-title">二、架构核心差异</div>
+
+  <div class="card">
+    <h3>EvoAgentX：进化优化引擎</h3>
+    <p>核心创新：不是手动搭建Agent团队，而是从一个任务描述出发，自动生成多Agent工作流图，然后用进化算法迭代优化。</p>
+    <div class="meta" style="margin-top:10px"><strong>4种进化算法：</strong></div>
+    <p>TextGrad（HotPotQA F1: 63.58% → 71.02%）、AFlow（MBPP Pass@1: 69% → 79%）、MIPRO、EvoPrompt</p>
+  </div>
+
+  <div class="card">
+    <h3>Hermes：持久化学习闭环</h3>
+    <p>核心创新：Agent越用越聪明——每次解决问题自动沉淀为可复用的Skill文件，持久记忆跨会话保留。</p>
+    <div class="meta" style="margin-top:10px"><strong>关键能力：</strong></div>
+    <p>7大平台接入、持久记忆、子Agent委托、Cron调度、多Profile并行</p>
+  </div>
+
+  <div class="card">
+    <h3>GSD 2：工程化自动编程流水线</h3>
+    <p>核心创新：用「铁律」约束AI编程——每个Task必须能塞进一个上下文窗口，溢出就拆分。</p>
+    <div class="meta" style="margin-top:10px"><strong>关键能力：</strong></div>
+    <p>新鲜上下文策略、SQLite状态、并行Milestone、Git worktree隔离、成本跟踪、动态模型路由</p>
+  </div>
+
+  <div class="section-title">三、场景案例对比</div>
+
+  <div class="case-box">
+    <div class="case-title">案例1：构建金融分析工具</div>
+    <p><strong>任务：</strong>从东方财富抓取A股数据，计算技术指标，生成每日投资报告</p>
+    <p>EvoAgentX：自动生成流水线，但缺中国金融数据源</p>
+    <p>Hermes：消息集成+定时推送最方便</p>
+    <p>GSD：工程严谨但过重</p>
+    <span class="winner winner-hermes">→ Hermes胜出（实用性最强）</span>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例2：多轮对话修复复杂Bug</div>
+    <p><strong>任务：</strong>WSL环境下飞书网关SOCKS5代理连接失败</p>
+    <p>EvoAgentX：不适用（无对话循环）</p>
+    <p>Hermes：持久记忆+技能复用，最适合</p>
+    <p>GSD：大材小用</p>
+    <span class="winner winner-hermes">→ Hermes胜出</span>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例3：批量优化多Agent团队提示词</div>
+    <p><strong>任务：</strong>5人Agent团队（研究员、作家、编辑、审校、发布）</p>
+    <p>EvoAgentX：唯一能自动优化提示词和工作流拓扑</p>
+    <p>Hermes：不支持工作流自动优化</p>
+    <p>GSD：不相关</p>
+    <span class="winner winner-evo">→ EvoAgentX完胜</span>
+  </div>
+
+  <div class="section-title">四、核心维度评分</div>
+
+  <table>
+    <tr><th>维度</th><th>EvoAgentX</th><th>Hermes</th><th>GSD 2</th></tr>
+    <tr><td>多Agent协作</td><td>★★★★★</td><td>★★★☆☆</td><td>★★☆☆☆</td></tr>
+    <tr><td>自动进化/优化</td><td>★★★★★</td><td>★★☆☆☆</td><td>★☆☆☆☆</td></tr>
+    <tr><td>持久记忆</td><td>★★☆☆☆</td><td>★★★★★</td><td>★★☆☆☆</td></tr>
+    <tr><td>消息平台集成</td><td>★☆☆☆☆</td><td>★★★★★</td><td>★☆☆☆☆</td></tr>
+    <tr><td>定时任务/Cron</td><td>★☆☆☆☆</td><td>★★★★★</td><td>★★★☆☆</td></tr>
+    <tr><td>代码工程质量</td><td>★★★☆☆</td><td>★★★☆☆</td><td>★★★★★</td></tr>
+    <tr><td>上下文管理</td><td>★★★☆☆</td><td>★★★☆☆</td><td>★★★★★</td></tr>
+    <tr><td>Git集成</td><td>★★☆☆☆</td><td>★★★☆☆</td><td>★★★★★</td></tr>
+    <tr><td>易用性（上手）</td><td>★★★☆☆</td><td>★★★★☆</td><td>★★☆☆☆</td></tr>
+    <tr><td>成本控制</td><td>★★☆☆☆</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+    <tr><td>学术严谨度</td><td>★★★★★</td><td>★★☆☆☆</td><td>★☆☆☆☆</td></tr>
+    <tr><td>自我学习能力</td><td>★★★★☆</td><td>★★★★★</td><td>★★☆☆☆</td></tr>
+  </table>
+
+  <div class="section-title">五、总结与适用场景</div>
+
+  <div class="summary-box">
+    <h3 style="margin-top:0">核心结论：三者是互补关系，不是竞争关系</h3>
+
+    <div class="one-liner evo">
+      <strong>EvoAgentX</strong> = 多Agent工作流的"自动调参器"<br>
+      适合：需要自动优化多Agent协作流程的批处理任务、学术研究
+    </div>
+
+    <div class="one-liner hermes">
+      <strong>Hermes</strong> = 越来越聪明的"私人管家"<br>
+      适合：日常交互、定时任务、跨平台消息、长期记忆、运维自动化
+    </div>
+
+    <div class="one-liner gsd">
+      <strong>GSD 2</strong> = 永不失控的"AI编码流水线"<br>
+      适合：大型软件工程项目、需要严格规格控制的编码任务
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">对我们的启示</div>
+      <p>Hermes已经是日常使用的最佳选择。EvoAgentX的工作流自动优化思路值得借鉴，未来可以考虑将类似的进化优化机制集成到Hermes的Skill自动优化中。</p>
+      <p>三者不是竞品关系，而是<strong>互补工具</strong>——理论上可以用EvoAgentX优化Prompt，用Hermes做日常调度和交互，用GSD做重型代码工程。</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    报告生成时间：2026年5月11日 | 数据来源：GitHub、arXiv论文、官方文档
+  </div>
+</div>
+</body>
+</html>
